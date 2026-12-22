@@ -67,17 +67,19 @@ func DescriptorSumCheck(s string, require bool) bool {
 	if !strings.Contains(s, "#") {
 		return !require
 	}
-	if s[len(s)-9] != '#' {
+	if len(s) < 9 || s[len(s)-9] != '#' {
+		return false
+	}
+	symbols := descriptorSumExpand(s[:len(s)-9])
+	if symbols == nil {
 		return false
 	}
 	for _, c := range s[len(s)-8:] {
-		if !strings.ContainsRune(checksumCharset, c) {
+		idx := strings.IndexRune(checksumCharset, c)
+		if idx < 0 {
 			return false
 		}
+		symbols = append(symbols, uint64(idx))
 	}
-	symbols := append(
-		descriptorSumExpand(s[:len(s)-9]),
-		uint64(strings.Index(checksumCharset, s[len(s)-8:])),
-	)
 	return descriptorSumPolymod(symbols) == 1
 }

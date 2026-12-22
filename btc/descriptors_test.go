@@ -22,6 +22,14 @@ func TestDescriptorSum(t *testing.T) {
 		sum := DescriptorSumCreate(tc.descriptor)
 		require.Equal(t, tc.descriptor+tc.expectedSum, sum)
 
-		DescriptorSumCheck(sum, true)
+		require.True(t, DescriptorSumCheck(sum, true))
+		require.False(t, DescriptorSumCheck(tc.descriptor, true))
+		require.True(t, DescriptorSumCheck(tc.descriptor, false))
+		require.False(t, DescriptorSumCheck(tc.descriptor+"#00000000", true))
 	}
+
+	// Short strings containing '#' must return false instead of panicking.
+	require.False(t, DescriptorSumCheck("#", true))
+	require.False(t, DescriptorSumCheck("a#123", true))
+	require.False(t, DescriptorSumCheck("bad\x00#02wpgw69", true))
 }
