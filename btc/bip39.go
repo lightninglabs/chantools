@@ -14,7 +14,7 @@ import (
 	"github.com/btcsuite/btcd/chaincfg"
 	"github.com/lightninglabs/chantools/bip39"
 	"golang.org/x/crypto/pbkdf2"
-	"golang.org/x/crypto/ssh/terminal"
+	"golang.org/x/term"
 )
 
 const (
@@ -82,7 +82,7 @@ func ReadMnemonicFromTerminal(params *chaincfg.Params) (*hdkeychain.ExtendedKey,
 		// cipher seed.
 		fmt.Printf("Input your cipher seed passphrase (press enter " +
 			"if your seed doesn't have a passphrase): ")
-		passphraseBytes, err = terminal.ReadPassword(
+		passphraseBytes, err = term.ReadPassword(
 			int(syscall.Stdin), //nolint
 		)
 		if err != nil {

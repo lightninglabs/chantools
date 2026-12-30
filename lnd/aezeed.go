@@ -21,7 +21,7 @@ import (
 	"github.com/lightningnetwork/lnd/lncfg"
 	"github.com/lightningnetwork/lnd/lnwallet"
 	"go.etcd.io/bbolt"
-	"golang.org/x/crypto/ssh/terminal"
+	"golang.org/x/term"
 )
 
 const (
@@ -163,8 +163,8 @@ func PasswordFromConsole(userQuery string) ([]byte, error) {
 	fmt.Print(userQuery)
 
 	// Read from terminal (if there is one).
-	if terminal.IsTerminal(int(syscall.Stdin)) { //nolint
-		pw, err := terminal.ReadPassword(int(syscall.Stdin)) //nolint
+	if term.IsTerminal(int(syscall.Stdin)) { //nolint
+		pw, err := term.ReadPassword(int(syscall.Stdin)) //nolint
 		if err != nil {
 			return nil, err
 		}
