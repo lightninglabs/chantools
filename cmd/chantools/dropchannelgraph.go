@@ -229,6 +229,16 @@ func newChanAnnouncement(localPubKey, remotePubKey *btcec.PublicKey,
 		return nil, nil, err
 	}
 
+	// Match the limits lnd uses for an initial channel announcement.
+	if fwdMinHTLC < chainreg.DefaultBitcoinMinHTLCOutMSat {
+		fwdMinHTLC = chainreg.DefaultBitcoinMinHTLCOutMSat
+	}
+
+	capacityMSat := lnwire.NewMSatFromSatoshis(capacity)
+	if fwdMaxHTLC > capacityMSat {
+		fwdMaxHTLC = capacityMSat
+	}
+
 	// Our channel update message flags will signal that we support the
 	// max_htlc field.
 	msgFlags := lnwire.ChanUpdateRequiredMaxHtlc
